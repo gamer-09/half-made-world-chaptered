@@ -30,7 +30,7 @@ export interface ChapterMeta {
 }
 
 export interface EntryRule {
-  at?: number;
+  at?: number | number[];
   subtitle?: number;
   desc?: number;
   fields?: Record<string, number>;
@@ -135,7 +135,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   // --- Races named in chapter 1 --------------------------------------------
   Pallantine: { at: 1, fields: { Appearance: 1 } },
   Veilborn: { at: 1, alias: ['dark elf'], fields: { Appearance: 1 } },
-  Malakhim: { at: 1, fields: {} },
+  Malakhim: { at: [1, 2], fields: {} },
   Griffen: {
     at: 1,
     fields: { Appearance: 1, Location: 1, Realm: 1 },
@@ -150,7 +150,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
     fields: { Role: 0, Race: 0, Academy: 0, Location: 0, Appearance: 3, Class: 3, Grade: 3 },
   },
   'Jaiden Marlock': {
-    at: 1,
+    at: [1, 2],
     subtitle: 3,
     desc: 3,
     alias: ['Jaiden'],
@@ -182,7 +182,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
     // canonical mention-free path as well.
   },
   'Sofia Marlock': {
-    at: 1,
+    at: [1, 2],
     subtitle: 3,
     desc: 3,
     alias: ['Sofia'],
@@ -193,7 +193,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
     // chapter text is actually uploaded (or another rule opens it).
   },
   'Bella Ruven': {
-    at: 1,
+    at: [1, 2],
     subtitle: 3,
     desc: 3,
     alias: ['Bella Rose', 'Bella'],
@@ -231,7 +231,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
 
   // --- Angels ---------------------------------------------------------------
   'Aetherblade Lord Angel': {
-    at: 1,
+    at: [1, 2],
     alias: ['Aetherblade Lord'],
     fields: { Appearance: 1, Type: 1 },
     lock: ['Skills'],
@@ -268,7 +268,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
 
   // --- Rune Star circles ----------------------------------------------------
   '3rd Circle Rune Star': {
-    at: 1,
+    at: [1, 2],
     fields: { Circle: 1 },
   },
 
@@ -329,7 +329,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'The Three Great Catastrophes': { at: LOCKED },
   'Leven Merun': { at: 1 },
   'Ivy': { at: 1 },
-  'Grin Holly': { at: 1, alias: ['Mr. Grin', 'Grin'] },
+  'Grin Holly': { at: [1, 2], alias: ['Mr. Grin', 'Grin'] },
   'Katherine': { at: 2 },
   'Vareth': { at: 3 },
   'Ren Channels': { at: 2, alias: ['Ren Channel'] },

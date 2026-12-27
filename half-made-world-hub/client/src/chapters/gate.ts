@@ -189,6 +189,7 @@ function chapterAvailable(chapter: number, config: GateConfig): boolean {
 function revealAt(name: string, config: GateConfig): number {
   const texts = unlockedTexts(config);
   const rule = ENTRY_RULES[name];
+  if (Array.isArray(rule?.at)) return Math.min(...(rule!.at as number[]));
   if (rule && typeof rule.at === 'number') return rule.at;
   const candidates = [name, ...(rule?.alias ?? [])];
   let earliest = Infinity;
@@ -203,11 +204,16 @@ function visibleAt(name: string, config: GateConfig): number {
   const texts = unlockedTexts(config);
   const rule = ENTRY_RULES[name];
   // Held-back entries never appear, even if a chapter names them.
-  if (rule && rule.at === LOCKED) return Infinity;
+  const ruleAts: number[] = Array.isArray(rule?.at)
+    ? (rule!.at as number[])
+    : typeof rule?.at === 'number'
+      ? [rule!.at]
+      : [];
+  if (ruleAts.includes(LOCKED)) return Infinity;
   const candidates = [name, ...(rule?.alias ?? [])];
   let earliest = Infinity;
-  if (rule && typeof rule.at === 'number' && rule.at !== LOCKED && chapterAvailable(rule.at, config)) {
-    earliest = Math.min(earliest, rule.at);
+  for (const a of ruleAts) {
+    if (a !== LOCKED && chapterAvailable(a, config)) earliest = Math.min(earliest, a);
   }
   // A curated entry that is not held back may still surface when an unlocked
   // chapter names it, even if its own chapter was skipped.
@@ -240,8 +246,9 @@ function gateEntry(entry: Entry, config: GateConfig): GateEntryResult {
   const texts = unlockedTexts(config);
   const at = visibleAt(entry.name, config);
   const rule = ENTRY_RULES[entry.name];
-  const subtitleAt = rule?.subtitle ?? at;
-  const descAt = rule?.desc ?? at;
+  const baseAt = Array.isArray(rule?.at) ? Math.min(...(rule!.at as number[])) : (typeof rule?.at === 'number' ? rule!.at : at);
+  const subtitleAt = rule?.subtitle ?? baseAt;
+  const descAt = rule?.desc ?? baseAt;
   const fieldAts = (entry.fields || []).map((f) => fieldRevealAt(rule, Number.isFinite(at) ? at : Infinity, f.label));
   const availableCandidates = [at, subtitleAt, descAt, ...fieldAts].filter(
     (n) => typeof n === 'number' && n !== LOCKED && chapterAvailable(n, config),

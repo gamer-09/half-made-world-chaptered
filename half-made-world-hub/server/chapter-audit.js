@@ -375,6 +375,7 @@ function loadManifestRules(file = MANIFEST_FILE) {
 }
 
 function revealAt(rule) {
+  if (rule && Array.isArray(rule.at)) return Math.min(...rule.at);
   if (rule && typeof rule.at === 'number') return rule.at;
   return Infinity;
 }
