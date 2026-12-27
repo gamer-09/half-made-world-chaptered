@@ -110,6 +110,10 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   Humans: { at: 3 },
   'The Hybrid': { at: 3, fields: {} },
   'Rune Star Circles vs Grades': { at: 2 },
+  'The Rune Star System': {
+    at: 2,
+    fields: { Location: 2, Process: 2, 'Pain Level': 2, 'Rule 3': 2 },
+  },
 
   // --- Magic Systems --------------------------------------------------------
   Veyn: { at: 0 },
@@ -192,6 +196,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
     at: 1,
     subtitle: 3,
     desc: 3,
+    alias: ['Bella Rose', 'Bella'],
     fields: { Appearance: 1, Race: 1, 'Unusual Trait': 1, Class: 1, Grade: 1, 'Angel Rank': 1 },
     lock: ['Artifact', 'Secret', 'Family', 'Lineage', 'Birthplace'],
     // The chapter 1 prose names the entry both as 'Bella Rose' and as 'Bella'.
@@ -324,7 +329,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'The Three Great Catastrophes': { at: LOCKED },
   'Leven Merun': { at: 1 },
   'Ivy': { at: 1 },
-  'Grin Holly': { at: 1 },
+  'Grin Holly': { at: 1, alias: ['Mr. Grin', 'Grin'] },
   'Katherine': { at: 2 },
   'Vareth': { at: 3 },
   'Ren Channels': { at: 2, alias: ['Ren Channel'] },
