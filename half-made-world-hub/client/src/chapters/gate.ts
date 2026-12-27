@@ -176,9 +176,13 @@ export function unlockedTexts(config: GateConfig): ChapterText[] {
 
 /** True when this chapter has actually been unlocked. */
 function chapterAvailable(chapter: number, config: GateConfig): boolean {
-  const texts = unlockedTexts(config);
-  if (texts.length === 0) return config.chapter >= chapter;
-  return texts.some((t) => t.n === chapter);
+  const uploaded = config.uploaded || {};
+  const keys = Object.keys(uploaded);
+  // Once any chapter is unlocked (with or without prose), availability is
+  // driven by that explicit set, so a later chapter does not unlock earlier
+  // ones. With no unlocks at all, fall back to the legacy chapter tier.
+  if (keys.length === 0) return config.chapter >= chapter;
+  return Object.prototype.hasOwnProperty.call(uploaded, String(chapter));
 }
 
 /** The chapter an entry first becomes visible, or Infinity if never. */
