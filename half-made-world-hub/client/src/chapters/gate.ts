@@ -198,6 +198,28 @@ function revealAt(name: string, config: GateConfig): number {
   return earliest;
 }
 
+/** The first chapter where this entry can actually be seen. */
+function visibleAt(name: string, config: GateConfig): number {
+  const texts = unlockedTexts(config);
+  const rule = ENTRY_RULES[name];
+  // Held-back entries never appear, even if a chapter names them.
+  if (rule && rule.at === LOCKED) return Infinity;
+  const candidates = [name, ...(rule?.alias ?? [])];
+  let earliest = Infinity;
+  if (rule && typeof rule.at === 'number' && rule.at !== LOCKED && chapterAvailable(rule.at, config)) {
+    earliest = Math.min(earliest, rule.at);
+  }
+  // A curated entry that is not held back may still surface when an unlocked
+  // chapter names it, even if its own chapter was skipped.
+  if (!rule || (typeof rule.at === 'number' && rule.at !== LOCKED)) {
+    for (const { n, text } of texts) {
+      if (!chapterAvailable(n, config)) continue;
+      if (candidates.some((candidate) => mentions(text, candidate))) earliest = Math.min(earliest, n);
+    }
+  }
+  return earliest;
+}
+
 /** The chapter an entry first becomes visible, or Infinity if never. */
 export function entryRevealAt(name: string, config: GateConfig): number {
   return revealAt(name, config);
@@ -216,14 +238,19 @@ interface GateEntryResult {
 
 function gateEntry(entry: Entry, config: GateConfig): GateEntryResult {
   const texts = unlockedTexts(config);
-  const at = revealAt(entry.name, config);
-  if (at === Infinity || !chapterAvailable(at, config) || config.chapter < at) {
-    return { entry: null, hiddenFields: 0 };
-  }
-
+  const at = visibleAt(entry.name, config);
   const rule = ENTRY_RULES[entry.name];
   const subtitleAt = rule?.subtitle ?? at;
   const descAt = rule?.desc ?? at;
+  const fieldAts = (entry.fields || []).map((f) => fieldRevealAt(rule, Number.isFinite(at) ? at : Infinity, f.label));
+  const availableCandidates = [at, subtitleAt, descAt, ...fieldAts].filter(
+    (n) => typeof n === 'number' && n !== LOCKED && chapterAvailable(n, config),
+  );
+  if (availableCandidates.length === 0) {
+    return { entry: null, hiddenFields: 0 };
+  }
+  const effectiveAt = Math.min(...availableCandidates);
+
   const subtitleLocked = config.chapter < subtitleAt;
   const descLocked = config.chapter < descAt;
 
@@ -249,7 +276,7 @@ function gateEntry(entry: Entry, config: GateConfig): GateEntryResult {
       lockedDescription: descLocked || undefined,
       fields,
       lockedFieldCount: hiddenFields || undefined,
-      unlocksChapter: at,
+      unlocksChapter: effectiveAt,
     },
   };
 }
