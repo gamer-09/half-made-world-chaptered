@@ -79,6 +79,10 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'Elyndor Academy': { at: 0 },
   'The Sundering Altar': { at: 0, fields: { Type: 0, Description: 2 } },
   'The Academy Grounds': { at: 1, fields: {} },
+  // Chapter 2 names Pinecrest and Maple by name during dorm assignment.
+  'Pinecrest Hall': { at: 2, fields: {} },
+  'Maple Hall': { at: 2, fields: {} },
+  'The Academy Dormitory System': { at: 2, fields: {} },
 
   // --- Rules & Notes --------------------------------------------------------
   'The World Core': { at: 0 },
@@ -86,6 +90,10 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'The World Curse': { at: 0 },
   'The Three Forms of Veyn': { at: 0 },
   'Holy Energy and Corrupted Veyn': { at: 0 },
+  // --- Magic systems (named in chapter 2) -----------------------------------
+  'The System': { at: 2 },
+  'Veyn Channels': { at: 2 },
+
   'The Two Sundering Altars': {
     at: 0,
     fields: { 'Common Altar': 0, 'Awakening Age': 0, 'Academy Altar': 1, 'Why the Academy matters': 1 },
@@ -265,7 +273,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'E Grade': { at: 1 },
   'A Grade': { at: 1 },
   'D Grade': { at: 1, fields: { Role: 1 } },
-  'The Wall': { at: 3 },
+  'The Wall': { at: 2 },
 
   // --- Classes --------------------------------------------------------------
   Classes: { at: 3 },
