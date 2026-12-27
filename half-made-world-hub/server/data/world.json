@@ -38572,5 +38572,129 @@
     ],
     "createdAt": "2026-12-08T00:00:00.000Z",
     "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "category": "Characters",
+    "name": "Leven Merun",
+    "subtitle": "Veilborn Berserker student at Elyndor Academy",
+    "description": "A Veilborn (dark elf) student at Elyndor Academy. His class is Berserker, a Ren-class, and his class stage is Rageborn.",
+    "fields": [
+      {
+        "label": "Race",
+        "value": "Veilborn (Dark elf)"
+      },
+      {
+        "label": "Class",
+        "value": "Berserker"
+      },
+      {
+        "label": "Class Stage",
+        "value": "Rageborn"
+      },
+      {
+        "label": "Grade",
+        "value": "E Grade"
+      }
+    ],
+    "tags": [
+      "character",
+      "veilborn",
+      "berserker",
+      "elyndor academy"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7265"
+  },
+  {
+    "category": "Characters",
+    "name": "Ivy",
+    "subtitle": "Malakhim Mage student at Elyndor Academy",
+    "description": "A Malakhim angel student at Elyndor Academy. Her class is Mage, and her starting Rune Star Circle is 3rd Circle Rune Star.",
+    "fields": [
+      {
+        "label": "Race",
+        "value": "Malakhim Angel"
+      },
+      {
+        "label": "Race Rank",
+        "value": "Virtue"
+      },
+      {
+        "label": "Class",
+        "value": "Mage"
+      },
+      {
+        "label": "Rune Star Circle",
+        "value": "3rd Circle Rune Star"
+      }
+    ],
+    "tags": [
+      "character",
+      "malakhim",
+      "mage",
+      "elyndor academy"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7266"
+  },
+  {
+    "category": "Characters",
+    "name": "Grin Holly",
+    "subtitle": "Master of ceremonies at the Elyndor Academy awakening",
+    "description": "The host who announces students during the awakening ceremony at Elyndor Academy.",
+    "fields": [],
+    "tags": [
+      "character",
+      "elyndor academy"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7267"
+  },
+  {
+    "category": "Characters",
+    "name": "Katherine",
+    "subtitle": "Mage instructor at Elyndor Academy",
+    "description": "A mage instructor at Elyndor Academy who covers conduct and an introduction to magic for first-year students.",
+    "fields": [],
+    "tags": [
+      "character",
+      "elyndor academy",
+      "mage"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7268"
+  },
+  {
+    "category": "Characters",
+    "name": "Vareth",
+    "subtitle": "Mage instructor at Elyndor Academy",
+    "description": "A mage instructor at Elyndor Academy who teaches Mage progression and the Rune Star Circles.",
+    "fields": [],
+    "tags": [
+      "character",
+      "elyndor academy",
+      "mage"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7269"
+  },
+  {
+    "category": "Magic",
+    "name": "Ren Channels",
+    "subtitle": "The channel through which Ren is drawn",
+    "description": "Some people are born with Ren Channels, through which Ren — crimson energy drawn from the user's vitality — is channeled.",
+    "fields": [],
+    "tags": [
+      "magic",
+      "ren"
+    ],
+    "createdAt": "2026-08-12T00:00:00.000Z",
+    "updatedAt": "2026-08-12T00:00:00.000Z",
+    "id": "seed-7270"
   }
 ]

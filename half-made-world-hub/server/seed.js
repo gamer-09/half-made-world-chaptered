@@ -15881,4 +15881,66 @@ module.exports = [
     ],
     ["academy", "dormitory", "housing", "location", "student-life"],
   ),
+
+  // ============================================================ CHARACTERS
+  e(
+    "Characters",
+    "Leven Merun",
+    "Veilborn Berserker student at Elyndor Academy",
+    "A Veilborn (dark elf) student at Elyndor Academy. His class is Berserker, a Ren-class, and his class stage is Rageborn.",
+    [
+      { label: "Race", value: "Veilborn (Dark elf)" },
+      { label: "Class", value: "Berserker" },
+      { label: "Class Stage", value: "Rageborn" },
+      { label: "Grade", value: "E Grade" },
+    ],
+    ["character", "veilborn", "berserker", "elyndor academy"],
+  ),
+  e(
+    "Characters",
+    "Ivy",
+    "Malakhim Mage student at Elyndor Academy",
+    "A Malakhim angel student at Elyndor Academy. Her class is Mage, and her starting Rune Star Circle is 3rd Circle Rune Star.",
+    [
+      { label: "Race", value: "Malakhim Angel" },
+      { label: "Race Rank", value: "Virtue" },
+      { label: "Class", value: "Mage" },
+      { label: "Rune Star Circle", value: "3rd Circle Rune Star" },
+    ],
+    ["character", "malakhim", "mage", "elyndor academy"],
+  ),
+  e(
+    "Characters",
+    "Grin Holly",
+    "Master of ceremonies at the Elyndor Academy awakening",
+    "The host who announces students during the awakening ceremony at Elyndor Academy.",
+    [],
+    ["character", "elyndor academy"],
+  ),
+  e(
+    "Characters",
+    "Katherine",
+    "Mage instructor at Elyndor Academy",
+    "A mage instructor at Elyndor Academy who covers conduct and an introduction to magic for first-year students.",
+    [],
+    ["character", "elyndor academy", "mage"],
+  ),
+  e(
+    "Characters",
+    "Vareth",
+    "Mage instructor at Elyndor Academy",
+    "A mage instructor at Elyndor Academy who teaches Mage progression and the Rune Star Circles.",
+    [],
+    ["character", "elyndor academy", "mage"],
+  ),
+
+  // ============================================================ MAGIC
+  e(
+    "Magic",
+    "Ren Channels",
+    "The channel through which Ren is drawn",
+    "Some people are born with Ren Channels, through which Ren — crimson energy drawn from the user's vitality — is channeled.",
+    [],
+    ["magic", "ren"],
+  ),
 ];

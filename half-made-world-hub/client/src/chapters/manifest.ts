@@ -192,8 +192,8 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
     at: 1,
     subtitle: 3,
     desc: 3,
-    fields: { Appearance: 1, Race: 1, 'Unusual Trait': 1 },
-    lock: ['Artifact', 'Grade', 'Secret', 'Angel Rank', 'Family', 'Lineage', 'Birthplace', 'Class'],
+    fields: { Appearance: 1, Race: 1, 'Unusual Trait': 1, Class: 1, Grade: 1, 'Angel Rank': 1 },
+    lock: ['Artifact', 'Secret', 'Family', 'Lineage', 'Birthplace'],
     // The chapter 1 prose names the entry both as 'Bella Rose' and as 'Bella'.
     // The manifest opens at 1 so the empty-text code path can reveal the entry and
     // its fields. The two nicknames are aliases for the chapter prose's wording,
@@ -322,6 +322,12 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'The Fall of the Aelthar': { at: 0, fields: {} },
   'The Founding of Elyndor Academy': { at: 3, fields: {} },
   'The Three Great Catastrophes': { at: LOCKED },
+  'Leven Merun': { at: 1 },
+  'Ivy': { at: 1 },
+  'Grin Holly': { at: 1 },
+  'Katherine': { at: 2 },
+  'Vareth': { at: 3 },
+  'Ren Channels': { at: 2, alias: ['Ren Channel'] },
 };
 
 /** Human-readable reason shown on a locked value. */
