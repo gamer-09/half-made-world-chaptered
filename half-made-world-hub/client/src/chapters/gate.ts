@@ -174,8 +174,16 @@ export function unlockedTexts(config: GateConfig): ChapterText[] {
   return out.sort((a, b) => a.n - b.n);
 }
 
+/** True when this chapter has actually been unlocked. */
+function chapterAvailable(chapter: number, config: GateConfig): boolean {
+  const texts = unlockedTexts(config);
+  if (texts.length === 0) return config.chapter >= chapter;
+  return texts.some((t) => t.n === chapter);
+}
+
 /** The chapter an entry first becomes visible, or Infinity if never. */
-function revealAt(name: string, texts: ChapterText[]): number {
+function revealAt(name: string, config: GateConfig): number {
+  const texts = unlockedTexts(config);
   const rule = ENTRY_RULES[name];
   if (rule && typeof rule.at === 'number') return rule.at;
   const candidates = [name, ...(rule?.alias ?? [])];
@@ -188,7 +196,7 @@ function revealAt(name: string, texts: ChapterText[]): number {
 
 /** The chapter an entry first becomes visible, or Infinity if never. */
 export function entryRevealAt(name: string, config: GateConfig): number {
-  return revealAt(name, unlockedTexts(config));
+  return revealAt(name, config);
 }
 
 function fieldRevealAt(rule: EntryRule | undefined, entryAt: number, label: string): number {
@@ -202,9 +210,12 @@ interface GateEntryResult {
   hiddenFields: number;
 }
 
-function gateEntry(entry: Entry, config: GateConfig, texts: ChapterText[]): GateEntryResult {
-  const at = revealAt(entry.name, texts);
-  if (config.chapter < at) return { entry: null, hiddenFields: 0 };
+function gateEntry(entry: Entry, config: GateConfig): GateEntryResult {
+  const texts = unlockedTexts(config);
+  const at = revealAt(entry.name, config);
+  if (at === Infinity || !chapterAvailable(at, config) || config.chapter < at) {
+    return { entry: null, hiddenFields: 0 };
+  }
 
   const rule = ENTRY_RULES[entry.name];
   const subtitleAt = rule?.subtitle ?? at;
@@ -257,14 +268,12 @@ export function applyGate(
 ): GatedArchive {
   const totalEntries = data.entries.length;
   const totalCategories = new Set(data.entries.map((e) => e.category)).size;
-  const texts = unlockedTexts(config);
-
   const entries: Entry[] = [];
   const hiddenLower: string[] = [];
   let hiddenFields = 0;
 
   for (const entry of data.entries) {
-    const { entry: gated, hiddenFields: hf } = gateEntry(entry, config, texts);
+    const { entry: gated, hiddenFields: hf } = gateEntry(entry, config);
     if (gated) {
       entries.push(gated);
       hiddenFields += hf;
