@@ -109,7 +109,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   'Innate Abilities': { at: 3 },
   Humans: { at: 3 },
   'The Hybrid': { at: 3, fields: {} },
-  'Rune Star Circles vs Grades': { at: 3 },
+  'Rune Star Circles vs Grades': { at: 2 },
 
   // --- Magic Systems --------------------------------------------------------
   Veyn: { at: 0 },
@@ -284,7 +284,7 @@ export const ENTRY_RULES: Record<string, EntryRule> = {
   Archer: { at: 1, fields: { Type: 1 }, lock: ['Skills', 'Grade Progression'] },
   Enchanter: { at: 1, fields: { Type: 1 }, lock: ['Skills', 'Grade Progression'] },
   Bladesinger: { at: 1, fields: { Type: 1 }, lock: ['Skills', 'Grade Progression'] },
-  'Mage — Rune Star Circles': { at: 3 },
+  'Mage — Rune Star Circles': { at: 2 },
 
   // --- Class progression stages named in chapter 1 --------------------------
   'Berserker — Rage Ascension': {
