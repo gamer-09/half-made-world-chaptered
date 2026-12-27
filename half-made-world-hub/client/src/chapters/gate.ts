@@ -258,13 +258,13 @@ function gateEntry(entry: Entry, config: GateConfig): GateEntryResult {
   }
   const effectiveAt = Math.min(...availableCandidates);
 
-  const subtitleLocked = config.chapter < subtitleAt;
-  const descLocked = config.chapter < descAt;
+  const subtitleLocked = !chapterAvailable(subtitleAt, config);
+  const descLocked = !chapterAvailable(descAt, config);
 
   let hiddenFields = 0;
   const fields = (entry.fields || []).map((f) => {
     const u = fieldRevealAt(rule, at, f.label);
-    if (config.chapter < u) {
+    if (!chapterAvailable(u, config)) {
       hiddenFields += 1;
       return { label: f.label, value: '', locked: true, unlocksChapter: u };
     }
